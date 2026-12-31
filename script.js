@@ -374,20 +374,6 @@
         };
     }
 
-    function loadProject(containerId, url) {
-        const container = document.getElementById(containerId);
-        if (!container || !url) return;
-
-        const iframe = document.createElement("iframe");
-        iframe.src = url;
-        iframe.title = "Demonstração do projeto";
-        iframe.loading = "lazy";
-        iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
-        iframe.setAttribute("allow", "fullscreen");
-        container.replaceChildren(iframe);
-        container.classList.add("loaded");
-    }
-
     document.addEventListener("DOMContentLoaded", () => {
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const finePointer = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
@@ -591,12 +577,6 @@
                 });
             }
         }
-
-        document.querySelectorAll("[data-project-container][data-project-url]").forEach((button) => {
-            button.addEventListener("click", () => {
-                loadProject(button.dataset.projectContainer, button.dataset.projectUrl);
-            });
-        });
 
         setLanguage(currentLanguage);
     });

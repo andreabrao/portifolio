@@ -55,8 +55,11 @@ function filterMenu(categoria, event) {
     }, 300);
 }
 
+displayMenu(menuData);
+
+// As bibliotecas vêm de CDN: sem elas, a página segue funcionando sem os efeitos.
 // Inicializar Carrossel Swiper
-const swiper = new Swiper(".mySwiper", {
+if (window.Swiper) new Swiper(".mySwiper", {
     effect: "coverflow",
     grabCursor: true,
     centeredSlides: true,
@@ -66,18 +69,15 @@ const swiper = new Swiper(".mySwiper", {
 });
 
 // Scroll Reveal Config
-const sr = ScrollReveal({
+if (window.ScrollReveal) ScrollReveal({
     origin: 'bottom',
     distance: '60px',
     duration: 1500,
     reset: false
-});
-
-sr.reveal('.reveal', { interval: 200 });
-displayMenu(menuData);
+}).reveal('.reveal', { interval: 200 });
 
 // === INICIALIZAÇÃO DA GALERIA LIGHTBOX ===
-const lightbox = GLightbox({
+if (window.GLightbox) GLightbox({
     touchNavigation: true,
     loop: true,
     autoplayVideos: true,

@@ -2113,3 +2113,61 @@ body.dark .strategic-services li {
         font-size: 0.78rem;
     }
 }
+
+/* Text colors with WCAG AA contrast on the light theme. */
+:root {
+    --secondary: #657140;
+    --accent-text: #a5662f;
+}
+
+body.dark {
+    --accent-text: #d4a373;
+}
+
+.hero-conversion h1 .hero-typing-line,
+.hero-conversion h1 #typing-text {
+    color: var(--accent-text) !important;
+    -webkit-text-fill-color: var(--accent-text);
+}
+
+.stat-item h2 {
+    color: var(--accent-text);
+}
+
+/* Keeps the main call to action inside the first screen on laptops. */
+@media (min-width: 1101px) {
+    .hero-conversion {
+        padding: 48px 0 72px;
+    }
+
+    .hero-conversion .hero-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(400px, 0.8fr);
+        gap: clamp(40px, 4vw, 80px);
+        align-items: start;
+    }
+
+    .hero-conversion h1 {
+        margin: 20px 0;
+        font-size: clamp(3.4rem, min(5vw, 9vh), 5.6rem);
+        letter-spacing: -3px;
+    }
+
+    .hero-conversion .hero-text {
+        margin-bottom: 26px;
+    }
+
+    .hero-showcase-live {
+        min-height: 0;
+        padding-top: 0;
+    }
+
+    .hero-feature-heading {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .hero-mobile-preview {
+        width: clamp(250px, 40vh, 340px);
+    }
+}

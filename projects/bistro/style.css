@@ -164,3 +164,29 @@ footer { padding: 50px; text-align: center; border-top: 1px solid #1a1a1a; color
 .gallery-item.hide {
     display: none;
 }
+
+/* Telas de toque não têm cursor para acompanhar */
+@media (pointer: coarse) {
+    #custom-cursor { display: none; }
+}
+
+/* Celular */
+@media (max-width: 768px) {
+    header { padding: 1rem 6%; }
+    nav { flex-direction: column; gap: 10px; }
+    .logo { font-size: 1.4rem; }
+    .nav-links { flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+    .nav-links a { margin-left: 0; font-size: 0.72rem; }
+    .hero { padding: 0 6%; }
+    .hero-content { min-width: 0; }
+    .hero-content h1 { font-size: clamp(2.4rem, 12vw, 4rem); }
+    .hero-content p { margin-bottom: 24px; }
+    #menu, #galeria, #depoimentos { padding: 80px 6%; }
+    h2 { font-size: 2.3rem; margin-bottom: 36px; }
+    .filter-buttons button { margin: 0 8px; }
+    .menu-grid, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+    .menu-item { gap: 20px; }
+    .price { white-space: nowrap; }
+    .testimonial-card { padding: 32px 22px; }
+    .testimonial-card p { font-size: 1.1rem; }
+}
