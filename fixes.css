@@ -2171,3 +2171,8 @@ body.dark {
         width: clamp(250px, 40vh, 340px);
     }
 }
+
+.client-info strong a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
