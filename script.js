@@ -29,6 +29,7 @@
             tag_vanilla: "HTML · CSS",
             tag_js: "JavaScript",
             tag_php: "PHP",
+            tag_node: "Node.js",
             tag_mysql: "MySQL",
             tag_api: "APIs REST",
             tag_database: "Banco de dados",
@@ -58,7 +59,7 @@
             serv_lp_item3: "Formulários, WhatsApp, mapas e redes sociais",
             serv_opt_title: "Sistemas web e APIs",
             serv_opt_desc: "Soluções funcionais para organizar informações, automatizar processos e conectar diferentes serviços.",
-            serv_opt_item1: "PHP, regras de negócio e APIs REST",
+            serv_opt_item1: "PHP, Node.js, regras de negócio e APIs REST",
             serv_opt_item2: "Cadastros, autenticação e painéis",
             serv_opt_item3: "MySQL e integração com bancos de dados",
             serv_app_title: "Desenvolvimento mobile",
@@ -110,18 +111,18 @@
             other_projects_badge: "Outras entregas",
             other_projects_title: "Mais experiências <span>sob medida</span>",
             systems_badge: "Sistemas interativos",
-            systems_title: "Além de sites: <span>produtos que funcionam.</span>",
-            systems_intro: "Cinco demonstrações funcionais de interfaces, regras de negócio, dados, automações e integrações.",
+            systems_title: "Além de sites: <span>lógica para testar.</span>",
+            systems_intro: "Cinco demonstrações interativas que rodam no navegador, com dados de exemplo, para mostrar interfaces, fluxos e regras de negócio.",
             system1_category: "Dashboard e gestão",
             system1_desc: "Indicadores, filtros, gráficos e atividade recente em um painel responsivo.",
             system2_category: "Autenticação e segurança",
-            system2_desc: "Login com validação, feedback de erros e controle visual de sessão.",
+            system2_desc: "Interface de login com validação de campos, feedback de erros e estado de sessão simulado.",
             system3_category: "Banco de dados e CRUD",
             system3_desc: "Cadastro completo com busca, edição, exclusão e persistência no navegador.",
             system4_category: "Automação de processos",
-            system4_desc: "Fluxo automatizado de atendimento com execução e histórico em tempo real.",
+            system4_desc: "Simulação de um fluxo de atendimento, com execução passo a passo e histórico.",
             system5_category: "API REST e integrações",
-            system5_desc: "Console interativo para testar métodos HTTP e visualizar respostas JSON.",
+            system5_desc: "Console interativo com métodos HTTP e respostas JSON simuladas.",
             compact1_category: "Confeitaria e infoproduto",
             compact1_desc: "Página de lançamento com direção visual de alto impacto.",
             compact2_category: "Mentoria e lançamento",
@@ -146,6 +147,7 @@
             btn_contact_chat: "Apresentar meu projeto",
             tooltip_vanilla: "Estrutura e apresentação de interfaces responsivas para a web.",
             tooltip_js: "Interações, comportamento da interface e lógica executada no navegador.",
+            tooltip_node: "APIs e serviços no servidor com JavaScript, como na loja da Detox Orange.",
             tooltip_php: "Back-end, regras de negócio, autenticação e processamento no servidor.",
             tooltip_mysql: "Banco de dados relacional para armazenar e organizar informações.",
             tooltip_api: "Criação e integração de serviços para comunicação entre sistemas.",
@@ -180,6 +182,7 @@
             tag_vanilla: "HTML · CSS",
             tag_js: "JavaScript",
             tag_php: "PHP",
+            tag_node: "Node.js",
             tag_mysql: "MySQL",
             tag_api: "REST APIs",
             tag_database: "Databases",
@@ -209,7 +212,7 @@
             serv_lp_item3: "Forms, WhatsApp, maps and social media",
             serv_opt_title: "Web systems and APIs",
             serv_opt_desc: "Functional solutions to organize information, automate processes and connect different services.",
-            serv_opt_item1: "PHP, business rules and REST APIs",
+            serv_opt_item1: "PHP, Node.js, business rules and REST APIs",
             serv_opt_item2: "Records, authentication and dashboards",
             serv_opt_item3: "MySQL and database integrations",
             serv_app_title: "Mobile development",
@@ -261,18 +264,18 @@
             other_projects_badge: "More deliveries",
             other_projects_title: "More bespoke <span>experiences</span>",
             systems_badge: "Interactive systems",
-            systems_title: "Beyond websites: <span>products that work.</span>",
-            systems_intro: "Five working demonstrations of interfaces, business logic, data, automations and integrations.",
+            systems_title: "Beyond websites: <span>logic you can try.</span>",
+            systems_intro: "Five interactive demos that run in the browser with sample data, showing interfaces, flows and business rules.",
             system1_category: "Dashboard and management",
             system1_desc: "Metrics, filters, charts and recent activity in a responsive dashboard.",
             system2_category: "Authentication and security",
-            system2_desc: "Login with validation, error feedback and visual session control.",
+            system2_desc: "Login interface with field validation, error feedback and a simulated session state.",
             system3_category: "Database and CRUD",
             system3_desc: "Complete product management with search, editing, deletion and browser persistence.",
             system4_category: "Process automation",
-            system4_desc: "Automated lead workflow with live execution and event history.",
+            system4_desc: "Simulated lead workflow with step-by-step execution and event history.",
             system5_category: "REST API and integrations",
-            system5_desc: "Interactive console for testing HTTP methods and viewing JSON responses.",
+            system5_desc: "Interactive console with HTTP methods and simulated JSON responses.",
             compact1_category: "Confectionery and digital product",
             compact1_desc: "A launch page with high-impact visual direction.",
             compact2_category: "Mentoring and launch",
@@ -297,6 +300,7 @@
             btn_contact_chat: "Share my project",
             tooltip_vanilla: "Structure and presentation of responsive web interfaces.",
             tooltip_js: "Interactions, interface behavior and logic executed in the browser.",
+            tooltip_node: "Server-side APIs and services in JavaScript, as in the Detox Orange store.",
             tooltip_php: "Back-end development, business rules, authentication and server-side processing.",
             tooltip_mysql: "Relational database used to store and organize information.",
             tooltip_api: "Creation and integration of services that connect different systems.",
@@ -372,20 +376,6 @@
                 timer = window.setTimeout(tick, 1200);
             }
         };
-    }
-
-    function loadProject(containerId, url) {
-        const container = document.getElementById(containerId);
-        if (!container || !url) return;
-
-        const iframe = document.createElement("iframe");
-        iframe.src = url;
-        iframe.title = "Demonstração do projeto";
-        iframe.loading = "lazy";
-        iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
-        iframe.setAttribute("allow", "fullscreen");
-        container.replaceChildren(iframe);
-        container.classList.add("loaded");
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -591,12 +581,6 @@
                 });
             }
         }
-
-        document.querySelectorAll("[data-project-container][data-project-url]").forEach((button) => {
-            button.addEventListener("click", () => {
-                loadProject(button.dataset.projectContainer, button.dataset.projectUrl);
-            });
-        });
 
         setLanguage(currentLanguage);
     });

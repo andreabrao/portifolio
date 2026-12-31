@@ -638,8 +638,8 @@
 
   <div class="topbar" aria-label="Aviso sobre as inscrições">
     <div class="container topbar-inner">
-      <span>Turma de agosto: inscrições encerram em</span>
-      <span class="countdown" id="countdown" aria-live="polite">07d 12h 00m 00s</span>
+      <span>Próxima turma:</span>
+      <span class="countdown countdown-status">Inscrições abertas</span>
     </div>
   </div>
 
@@ -867,11 +867,11 @@
         <div class="offer-intro reveal">
           <span class="section-kicker">Sua próxima decisão</span>
           <h2 class="section-title">Sua experiência já existe. Agora ela precisa de direção.</h2>
-          <p class="section-copy">Entre para a turma de agosto e construa sua oferta com método, acompanhamento e uma rede que não deixa você voltar para o rascunho.</p>
+          <p class="section-copy">Entre para a próxima turma e construa sua oferta com método, acompanhamento e uma rede que não deixa você voltar para o rascunho.</p>
         </div>
         <article class="offer-card reveal reveal-delay-1">
           <header class="offer-card-head">
-            <span>Turma fundadora • agosto</span>
+            <span>Turma fundadora</span>
             <h3>Mentoria Nexo — experiência completa</h3>
           </header>
           <ul class="offer-items">
@@ -1062,24 +1062,6 @@
         });
       }, { threshold: .65 });
       document.querySelectorAll('.counter').forEach(counter => counterObserver.observe(counter));
-
-      const deadline = new Date('2026-08-18T23:59:00-03:00').getTime();
-      const countdown = document.getElementById('countdown');
-      const updateCountdown = () => {
-        const distance = deadline - Date.now();
-        if (distance <= 0) {
-          countdown.textContent = 'Inscrições encerradas';
-          countdown.classList.add('countdown-status');
-          return;
-        }
-        const days = Math.floor(distance / 86400000);
-        const hours = Math.floor((distance % 86400000) / 3600000);
-        const minutes = Math.floor((distance % 3600000) / 60000);
-        const seconds = Math.floor((distance % 60000) / 1000);
-        countdown.textContent = `${String(days).padStart(2, '0')}d ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
-        setTimeout(updateCountdown, 1000);
-      };
-      updateCountdown();
 
       const openModal = trigger => {
         lastFocusedElement = trigger;
